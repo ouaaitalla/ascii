@@ -5,11 +5,10 @@ import (
 	"strings"
 )
 
-func PrintASCII(lines []string, argment string) {
-	argment = strings.ReplaceAll(argment, "\\n", "\n")
-	// for change "\\n" how is main two carcter by "\n" ho is main new line
+func PrintASCII(lines []string, argument string) {
+	argument = strings.ReplaceAll(argument, "\\n", "\n")
 	JustNewlines := true
-	for _, char := range argment {
+	for _, char := range argument {
 		if char != '\n' {
 			JustNewlines = false
 			break
@@ -17,18 +16,18 @@ func PrintASCII(lines []string, argment string) {
 	}
 
 	if JustNewlines {
-		for range argment {
+		for range argument {
 			fmt.Println()
 		}
 		return
 	}
-	words := strings.Split(argment, "\n")
+	words := strings.Split(argument, "\n")
 
 	for _, word := range words {
 		if word == "" {
 			fmt.Println()
 		} else {
-			TcheckPlace(lines, word)
+			CheckPlace(lines, word)
 		}
 	}
 }
