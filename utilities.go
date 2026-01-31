@@ -15,13 +15,20 @@ func printUsageMessage() {
 }
 
 // Checks if string contains only newline characters
-func IsOnlyNewLines(input string) bool {
-	for _, c := range input {
-		if c != '\n' {
-			return false
+func finalizeBuild(input string) {
+	if len(buff[0]) > 0 {
+		for _, line := range buff {
+			builder.WriteString(line + "\n")
 		}
 	}
-	return true
+	// handling only newlines
+	// appends newline only if input doesn't contain only newlines
+	for _, c := range input {
+		if c != '\n' {
+			builder.WriteString("\n")
+			break
+		}
+	}
 }
 
 // Builds Ascii representation of provided part in buff,
@@ -59,7 +66,17 @@ func build(s, color string) error {
 
 // Builds Ascii representation of provided input
 // Returns error in case of unsupported characters
-func asciiBuilder(parts []string, substr, color string) error {
+func asciiBuilder(input string, substr, color string) error {
+	if substr == "" {
+		if err := build(input, color); err != nil {
+			return err
+		}
+		finalizeBuild(input)
+		return nil
+	}
+
+	// strings.Split starts to search for the next substring from the end of the previous
+	parts := strings.Split(input, substr)
 	for i, part := range parts {
 		if i > 0 {
 			if err := build(substr, color); err != nil {
@@ -72,12 +89,7 @@ func asciiBuilder(parts []string, substr, color string) error {
 			}
 		}
 	}
-
-	if len(buff[0]) > 0 {
-		for _, line := range buff {
-			builder.WriteString(line + "\n")
-		}
-	}
+	finalizeBuild(input)
 	return nil
 }
 
