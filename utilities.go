@@ -110,7 +110,7 @@ func wordToAscii(str, color string) []string {
 	// add color prefixes and suffixes
 	if color != "" && result[0] != "" {
 		for i := range 8 {
-			result[i] = ansiColors[color] + result[i] + resetColor
+			result[i] = GetColorCode(color) + result[i] + resetColor
 		}
 	}
 	return result
