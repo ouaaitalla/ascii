@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 )
@@ -13,6 +14,7 @@ func printUsageMessage() {
 	fmt.Println("EX: go run . --color=<color> <substring to be colored> \"something\"")
 }
 
+// Checks if string contains only newline characters
 func IsOnlyNewLines(input string) bool {
 	for _, c := range input {
 		if c != '\n' {
@@ -22,7 +24,10 @@ func IsOnlyNewLines(input string) bool {
 	return true
 }
 
-func build(s, color string) {
+// Builds Ascii representation of provided part in buff,
+// and appends it to builder for each newline
+// Returns error in case of unsupported characters
+func build(s, color string) error {
 	subs := strings.Split(s, "\n")
 	for j, sub := range subs {
 		// handling empty lines
@@ -32,6 +37,9 @@ func build(s, color string) {
 		}
 
 		ascii := wordToAscii(sub, color)
+		if ascii == nil {
+			return errors.New("non-ascii/non-printable characters are not supported")
+		}
 		if j == 0 {
 			for x := range 8 {
 				buff[x] += ascii[x]
@@ -46,16 +54,22 @@ func build(s, color string) {
 			}
 		}
 	}
+	return nil
 }
 
-func asciiBuilder(parts []string, substr, color string) {
-	// need to check all cases of newline position !!!!!!!!
+// Builds Ascii representation of provided input
+// Returns error in case of unsupported characters
+func asciiBuilder(parts []string, substr, color string) error {
 	for i, part := range parts {
 		if i > 0 {
-			build(substr, color)
+			if err := build(substr, color); err != nil {
+				return err
+			}
 		}
 		if part != "" {
-			build(part, "")
+			if err := build(part, ""); err != nil {
+				return err
+			}
 		}
 	}
 
@@ -64,8 +78,11 @@ func asciiBuilder(parts []string, substr, color string) {
 			builder.WriteString(line + "\n")
 		}
 	}
+	return nil
 }
 
+// Converts a string that contains no newline character to its ascii representation
+// Returns a slice of 8 strings
 func wordToAscii(str, color string) []string {
 	result := make([]string, 8) // use strings.Builder and non-ascii/printable chars
 	for _, c := range str {

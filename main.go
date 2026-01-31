@@ -56,7 +56,10 @@ func main() {
 	}
 
 	if color == "" || substr == "" {
-		build(input, color)
+		if err := build(input, color); err != nil { // should be done also with ascii builder
+			fmt.Println("Error:", err)
+			return
+		}
 		if len(buff[0]) > 0 {
 			for _, line := range buff {
 				builder.WriteString(line + "\n")
@@ -67,7 +70,10 @@ func main() {
 	} else {
 		// strings.Split starts to search for the next substring from the end of the previous
 		parts := strings.Split(input, substr)
-		asciiBuilder(parts, substr, color)
+		if err := asciiBuilder(parts, substr, color); err != nil {
+			fmt.Println("Error:", err)
+			return
+		}
 	}
 
 	fmt.Print(builder.String())

@@ -13,6 +13,7 @@ var ansiColors = map[string]string{
 
 const resetColor = "\033[0m"
 
+// Checks if color is valid (found in our color library)
 func IsValidColor(color string) bool {
 	_, ok := ansiColors[color]
 	return ok
