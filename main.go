@@ -51,9 +51,9 @@ func main() {
 	substr = strings.ReplaceAll(substr, "\\n", "\n")
 
 	// handling if only newlines
-	if IsOnlyNewLines(input) {
-		input = input[1:]
-	}
+	// if IsOnlyNewLines(input) {
+	// 	input = input[1:]
+	// }
 
 	if color == "" || substr == "" {
 		if err := build(input, color); err != nil { // should be done also with ascii builder
@@ -64,7 +64,7 @@ func main() {
 			for _, line := range buff {
 				builder.WriteString(line + "\n")
 			}
-		} else if input != "" && input[len(input)-1] == '\n' {
+		} else if !IsOnlyNewLines(input) { // input != "" && input[len(input)-1] == '\n' {
 			builder.WriteString("\n")
 		}
 	} else {
