@@ -16,6 +16,7 @@ var ansiColors = map[string]string{
 	"magenta": "\033[35m",
 	"cyan":    "\033[36m",
 	"white":   "\033[37m",
+	"orange":  "\033[38;2;255;165;0m",
 }
 
 const resetColor = "\033[0m" // resets the color back to default
