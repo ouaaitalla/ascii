@@ -24,7 +24,7 @@ func finalizeBuild(input string) {
 	// handling only newlines
 	// appends newline only if input doesn't contain only newlines
 	for _, c := range input {
-		if c != '\n' {
+		if c != '\n' && input[len(input)-1] == '\n' {
 			builder.WriteString("\n")
 			break
 		}

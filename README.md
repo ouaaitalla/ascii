@@ -36,7 +36,7 @@ The program is designed to work from the command line and handles multiline inpu
 .
 ├── main.go        // Entry point, argument parsing, file reading
 ├── color.go       // Color validation and ANSI/RGB conversion
-├── ascii.go       // ASCII art building logic
+├── utilities.go       // ASCII art building logic
 ├── standard.txt   // ASCII banner font
 ├── go.mod         // 
 └── README.md
