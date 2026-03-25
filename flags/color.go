@@ -1,4 +1,4 @@
-package main
+package flags
 
 import (
 	"fmt"
@@ -19,7 +19,7 @@ var ansiColors = map[string]string{
 	"orange":  "\033[38;2;255;165;0m",
 }
 
-const resetColor = "\033[0m" // resets the color back to default
+const ResetColor = "\033[0m" // resets the color back to default
 
 // Checks if a color is valid: either a standard ANSI color or RGB format
 func IsValidColor(color string) bool {

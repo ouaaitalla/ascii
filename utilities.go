@@ -4,6 +4,8 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+
+	"ascii-art-color/flags"
 )
 
 var buff []string = make([]string, 8)
@@ -104,13 +106,13 @@ func wordToAscii(str, color string) []string {
 		index := int(c - 32)
 		offset := (index * 9) + 1 // banner start line
 		for i := range 8 {
-			result[i] += banner[offset+i]
+			result[i] += banner_lines[offset+i]
 		}
 	}
 	// add color prefixes and suffixes
 	if color != "" && result[0] != "" {
 		for i := range 8 {
-			result[i] = GetColorCode(color) + result[i] + resetColor
+			result[i] = flags.GetColorCode(color) + result[i] + flags.ResetColor
 		}
 	}
 	return result

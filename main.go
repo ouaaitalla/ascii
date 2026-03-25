@@ -1,56 +1,104 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"os"
+	"regexp"
 	"strings"
+
+	"ascii-art-color/flags"
 )
 
 var (
-	banner  []string
-	builder strings.Builder
+	banner_lines []string
+	builder      strings.Builder
 )
 
+///////////////////////////////////////////////////
+
+type Color struct {
+	Code   string
+	Substr string
+}
+
+var (
+	input_, banner string
+	colors         []Color
+	outputs        []string
+)
+
+// func ParseFlag(arg string) {
+
+// }
+
+func Parse(args []string) error {
+	flagx := regexp.MustCompile(`^--([a-z]+)=([A-Za-z0-9]+)$`)
+	var i int
+	for ; i < len(args); i++ {
+		if flagx.MatchString(args[i]) {
+			fmt.Println(args[i])
+			grps := flagx.FindStringSubmatch(args[i])
+			key, value := grps[1], grps[2]
+			switch key {
+			case "color":
+				var substr string
+				if i < len(args)-3 && !flagx.MatchString(args[i+1]) { // -3 so that it can't take string as substring !
+					substr = args[i+1]
+					i++
+				}
+				if !flags.IsValidColor(value) {
+					return errors.New("not valid color")
+				}
+				colors = append(colors, Color{
+					Code:   value,
+					Substr: substr,
+				})
+			case "output":
+				outputs = append(outputs, value)
+			default:
+				//
+			}
+		} else {
+			break
+		}
+	}
+	if i != len(args)-2 {
+		return errors.New("input or banner not found")
+	}
+	input_, banner = args[i], args[i+1]
+	return nil
+}
+
+//////////////////////////////////////////////////////
+
 func main() {
-	if len(os.Args) < 2 || len(os.Args) > 4 {
+	if err := Parse(os.Args[1:]); err != nil {
 		printUsageMessage()
 		return
 	}
 
-	var input string = os.Args[len(os.Args)-1]
-	if input == "" {
+	if input_ == "" {
 		return
 	}
 
 	var color string
 	var substr string
-
-	if len(os.Args) > 2 {
-		if !strings.HasPrefix(os.Args[1], "--color=") {
-			printUsageMessage()
-			return
-		}
-		color = strings.TrimPrefix(os.Args[1], "--color=")
-		if !IsValidColor(color) {
-			printUsageMessage()
-			return
-		}
-		if len(os.Args) == 4 {
-			substr = os.Args[2]
-		}
+	if len(colors) > 0 {
+		color, substr = colors[0].Code, colors[0].Substr
 	}
 
-	bytes, err := os.ReadFile("standard.txt")
+	bytes, err := os.ReadFile("banners/standard.txt")
 	if err != nil {
 		fmt.Println("error reading banner file")
 		return
 	}
-	banner = strings.Split(string(bytes), "\n")
+	banner_lines = strings.Split(string(bytes), "\n")
 
-	input = strings.ReplaceAll(input, "\\n", "\n")
+	input_ = strings.ReplaceAll(input_, "\\n", "\n")
 	substr = strings.ReplaceAll(substr, "\\n", "\n")
 
-	if err := asciiBuilder(input, substr, color); err != nil {
+	if err := asciiBuilder(input_, substr, color); err != nil {
 		fmt.Println("Error:", err)
 		return
 	}
