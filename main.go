@@ -87,8 +87,8 @@ func main() {
 	if len(colors) > 0 {
 		color, substr = colors[0].Code, colors[0].Substr
 	}
-
-	bytes, err := os.ReadFile("banners/standard.txt")
+	banner_file := fmt.Sprintf("banners/%s.txt", banner)
+	bytes, err := os.ReadFile(banner_file)
 	if err != nil {
 		fmt.Println("error reading banner file")
 		return
